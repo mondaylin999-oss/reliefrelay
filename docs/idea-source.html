@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ReliefRelay — HackBeyondBorders idea</title>
+    <style>
+      @page { size: A4; margin: 18mm 16mm; }
+      :root { color: #1c1915; }
+      body {
+        font-family: "Liberation Serif", "Times New Roman", serif;
+        line-height: 1.45;
+        margin: 0;
+        color: #1c1915;
+      }
+      h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.02em; }
+      h2 { font-size: 16px; margin: 18px 0 6px; color: #1f4d4a; }
+      p, li { font-size: 12.5px; }
+      .kicker {
+        font-family: "Liberation Sans", Arial, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 11px;
+        color: #1f4d4a;
+        font-weight: 700;
+      }
+      .meta { color: #5c564c; font-size: 12px; }
+      ul { margin: 6px 0 0 18px; padding: 0; }
+      table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+      th, td { border: 1px solid #d9d0c1; padding: 6px 8px; font-size: 12px; text-align: left; vertical-align: top; }
+      th { background: #efe6d6; }
+      .note { background: #e7f0ee; padding: 8px 10px; margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="kicker">HackBeyondBorders · Round 1 idea · Agentic AI</div>
+    <h1>ReliefRelay: agentic disaster-relief matching</h1>
+    <p class="meta">Proposed solution for WeCodeCoders HackBeyondBorders. Prototype included with this PDF. Training scenario only.</p>
+
+    <h2>1. Problem</h2>
+    <p>
+      After a flood, cyclone, or earthquake, help requests and donated supplies arrive through chats, paper lists, and phone calls.
+      Coordinators cannot see, in one place, which camp needs water tonight, which clinic is short of kits, or which van is still free.
+      Matching by hand is slow, and the loudest request can jump the queue ahead of a quieter critical need.
+    </p>
+
+    <h2>2. Who faces it</h2>
+    <ul>
+      <li>Community volunteer groups and local NGOs running a township desk.</li>
+      <li>Relief coordinators who must approve movements before a van leaves.</li>
+      <li>Donors who can offer food, water, medicine, shelter beds, or seats, but do not know where the gap is.</li>
+      <li>Affected households, represented here by a volunteer posting a need with a placeholder contact.</li>
+    </ul>
+
+    <h2>3. Proposed solution</h2>
+    <p>
+      ReliefRelay is a coordination board. People post a need or an offer with type, quantity, location, and urgency.
+      An agent pipeline then scores urgency, pairs needs with offers across locations, drafts a delivery plan, and flags what is still unmet.
+      A coordinator stays in charge: every suggested match can be approved or overridden. Status moves from open, to matched, to delivered.
+    </p>
+
+    <h2>4. Agent pipeline</h2>
+    <table>
+      <thead>
+        <tr><th>Step</th><th>What the agent does</th><th>Offline behaviour</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Triage</td>
+          <td>Scores each open need from stated urgency, type, waiting time, and quantity.</td>
+          <td>Rule-based. No network required.</td>
+        </tr>
+        <tr>
+          <td>Match</td>
+          <td>Fills the highest-scoring needs first, preferring the same location, then the nearest remaining offer of the same type. Partial fills are allowed.</td>
+          <td>Rule-based. Approved matches are kept on the next run.</td>
+        </tr>
+        <tr>
+          <td>Dispatch</td>
+          <td>Groups legs by origin and orders stops by triage score.</td>
+          <td>Rule-based plan on the schematic map.</td>
+        </tr>
+        <tr>
+          <td>Gap report</td>
+          <td>Lists unmet quantities, surplus offers, and hotspot locations.</td>
+          <td>Computed from the board.</td>
+        </tr>
+        <tr>
+          <td>Briefing</td>
+          <td>Writes a short coordinator summary of the run.</td>
+          <td>Template text by default. If an API key is set, an LLM may rewrite the briefing. Matching never depends on the model.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. What the prototype already does</h2>
+    <ul>
+      <li>Post a need or an offer (food, water, medicine, shelter, transport).</li>
+      <li>Show a visible agent trace for triage, match, dispatch, gaps, and briefing.</li>
+      <li>Coordinator board with approve, override, and mark delivered.</li>
+      <li>Unmet-needs and surplus report, plus a dispatch plan by origin.</li>
+      <li>Seeded monsoon-flood drill for the Hlaing corridor, with placeholder contacts.</li>
+      <li>Runs locally with Node.js. No paid service is required.</li>
+    </ul>
+
+    <h2>6. Demo scenario</h2>
+    <p>
+      A fictional flood cuts roads between Insein Relief Camp, Mayangone School Shelter, Kamayut Clinic, Ahlone Ferry Point, and North Okkalapa Ward.
+      The Hlaing Relief Hub holds most of the water and packed meals. Medicine, shelter beds, and van seats are short on purpose, so the gap report has something real to show.
+      This is drill data, not a live emergency feed.
+    </p>
+
+    <h2>7. Technology</h2>
+    <ul>
+      <li>React and TypeScript for the board.</li>
+      <li>Node.js and Express for the API and agent pipeline.</li>
+      <li>Local JSON seed and runtime files. No database server.</li>
+      <li>Optional Groq, OpenAI, or Gemini key for briefing text only.</li>
+    </ul>
+
+    <h2>8. Why it fits HackBeyondBorders</h2>
+    <p>
+      The only listed track is Agentic AI. ReliefRelay is a multi-step agent workflow with a visible trace, plus a coordinator who can overrule the plan.
+      Coordinating aid across places suits the event name. Judging looks at quality, functionality, originality, and completion; the prototype is built so a reviewer can run the full loop on a laptop.
+    </p>
+
+    <h2>9. Round plan</h2>
+    <ul>
+      <li>Round 1: this idea PDF.</li>
+      <li>Round 2: working board, source repository, and an updated PDF.</li>
+      <li>Round 3: tighter override history, printable dispatch sheet, and a second drill scenario.</li>
+    </ul>
+
+    <div class="note">
+      How to run the prototype: install Node.js 18+, then in the project folder run <strong>npm install</strong> and <strong>npm start</strong>, and open http://127.0.0.1:4310.
+    </div>
+  </body>
+</html>
